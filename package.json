@@ -1,6 +1,6 @@
 {
   "name": "obsidian-zotero-completion",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Search Zotero annotations and PDFs and insert links to them in Obsidian notes.",
   "author": "Jack Barnes <yuukibarns@gmail.com>",

@@ -37,3 +37,31 @@ test("uses comments as annotation labels and escapes Markdown brackets", () => {
   assert.equal(buildCandidates([item])[0].label, "My [note]  #1");
   assert.equal(markdownLink(item), "[My \\[note\\]](zotero://open-pdf/library/items/PDF)");
 });
+
+test("uses annotation text when the comment and citation are unavailable", () => {
+  const item = {
+    type: "annotation" as const,
+    citation: "Unknown Citation",
+    attachmentKey: "PDF",
+    comment: "",
+    text: "Highlighted annotation content",
+    page: "4"
+  };
+
+  assert.equal(buildCandidates([item])[0].label, "Highlighted annotation content  [p. 4]  #1");
+  assert.equal(
+    markdownLink(item),
+    "[Highlighted annotation content](zotero://open-pdf/library/items/PDF?page=4)"
+  );
+});
+
+test("uses the PDF filename instead of an unknown citation placeholder", () => {
+  const item = {
+    type: "pdf" as const,
+    citation: "Unknown Citation",
+    attachmentKey: "PDF",
+    pdfName: "paper.pdf"
+  };
+
+  assert.equal(markdownLink(item), "[paper.pdf](zotero://open-pdf/library/items/PDF)");
+});

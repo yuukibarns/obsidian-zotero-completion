@@ -121,7 +121,17 @@ export function normalizeItems(
 }
 
 export function preferredText(item: CompletionItem): string {
-  return item.comment?.trim() || item.text?.trim() || "Untitled annotation";
+  const annotationText = item.comment?.trim() || item.text?.trim();
+  if (annotationText) return annotationText;
+
+  if (item.type === "pdf") {
+    const citation = item.citation.trim();
+    return citation && citation !== "Unknown Citation"
+      ? citation
+      : item.pdfName?.trim() || "Untitled PDF";
+  }
+
+  return "Untitled annotation";
 }
 
 function oneLine(value: string): string {
@@ -138,7 +148,7 @@ export function buildCandidates(items: CompletionItem[]): Candidate[] {
     if (item.type === "pdf") {
       return {
         item,
-        label: `${item.citation}  #${index + 1}`,
+        label: `${preferredText(item)}  #${index + 1}`,
         detail: truncate(item.pdfName ?? "", 40)
       };
     }
@@ -157,7 +167,7 @@ function markdownLabel(value: string): string {
 }
 
 export function markdownLink(item: CompletionItem): string {
-  const label = markdownLabel(item.type === "pdf" ? item.citation : preferredText(item));
+  const label = markdownLabel(preferredText(item));
   const key = encodeURIComponent(item.attachmentKey);
   const page = item.type === "annotation" && item.page
     ? `?page=${encodeURIComponent(item.page)}`

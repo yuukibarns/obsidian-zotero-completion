@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Use highlighted annotation text when the annotation comment is empty.
+- Use the PDF filename instead of an unknown citation placeholder.
+
 ## 1.0.1
 
 - Add build provenance attestations to GitHub releases.
