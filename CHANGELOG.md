@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Add build provenance attestations to GitHub releases.
+- Replace the deprecated `builtin-modules` package with the Node.js built-in module list.
+
 ## 1.0.0
 
 - Initial release.
