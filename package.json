@@ -1,0 +1,29 @@
+{
+  "name": "obsidian-zotero-completion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Search Zotero annotations and PDFs and insert links to them in Obsidian notes.",
+  "author": "Jack Barnes <yuukibarns@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yuukibarns/obsidian-zotero-completion.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit --skipLibCheck && node esbuild.config.mjs production",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "builtin-modules": "^4.0.0",
+    "esbuild": "^0.25.0",
+    "obsidian": "^1.8.7",
+    "tslib": "^2.8.1",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
